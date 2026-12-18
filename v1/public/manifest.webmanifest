@@ -1,0 +1,14 @@
+{
+  "name": "DeltaCraft — blocky sandbox",
+  "short_name": "DeltaCraft",
+  "description": "A Minecraft-like voxel sandbox in a single page, made for sharing in Delta Chat.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b141a",
+  "theme_color": "#0b141a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

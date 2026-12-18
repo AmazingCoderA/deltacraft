@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b141a" />
+  <meta name="description" content="DeltaCraft — a Minecraft-like voxel sandbox in the browser, made for sharing in Delta Chat." />
+  <title>DeltaCraft — blocky sandbox</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="water-tint"></div>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="brand-mini">
+        <span class="cube"></span>
+        <span>DELTACRAFT</span>
+      </div>
+      <div id="coords">0 0 0</div>
+      <div id="fps">60 fps</div>
+      <div id="seed-hud"></div>
+    </div>
+
+    <div id="crosshair" aria-hidden="true"></div>
+
+    <div id="status">
+      <div id="hearts"></div>
+      <div id="xpbar"><span id="xpfill"></span><b id="xplevel">0</b></div>
+    </div>
+
+    <div id="block-name"></div>
+    <div id="hotbar" aria-label="Hotbar"></div>
+    <div id="hint">WASD move · Space jump · Shift sprint · F fly · LMB break · RMB place · 1–9 blocks</div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <section id="menu" class="screen">
+    <div class="menu-card">
+      <div class="logo-row">
+        <span class="logo-cube" id="logo-cube"></span>
+        <div>
+          <h1>DELTACRAFT</h1>
+          <p class="subtitle">a blocky sandbox for Delta Chat</p>
+        </div>
+      </div>
+
+      <p class="lead">Build, dig, plant trees, find a ruin, fall into the sea. A tiny voxel world that fits in a chat.</p>
+
+      <label class="seed-label" for="seed-input">World seed</label>
+      <div class="seed-row">
+        <input id="seed-input" type="text" autocomplete="off" spellcheck="false" maxlength="32" />
+        <button id="dice-btn" class="btn small" type="button" title="Random seed">⟳</button>
+      </div>
+
+      <button id="play-btn" class="btn big" type="button">Play</button>
+      <div class="menu-actions">
+        <button id="new-btn" class="btn" type="button">New world</button>
+        <button id="sound-btn" class="btn" type="button">Sound: on</button>
+        <button id="help-btn" class="btn" type="button">Controls</button>
+      </div>
+
+      <p class="menu-foot">Mouse + keyboard required for the full experience. Touch controls appear on phones.</p>
+    </div>
+  </section>
+
+  <section id="pause" class="screen hidden">
+    <div class="menu-card small-card">
+      <h2>Game paused</h2>
+      <p class="lead" id="pause-seed"></p>
+      <button id="resume-btn" class="btn big" type="button">Back to game</button>
+      <div class="menu-actions">
+        <button id="pause-new-btn" class="btn" type="button">New world</button>
+        <button id="pause-sound-btn" class="btn" type="button">Sound: on</button>
+        <button id="pause-help-btn" class="btn" type="button">Controls</button>
+      </div>
+      <p class="menu-foot">Esc toggles this menu. Your edits are saved in this browser.</p>
+    </div>
+  </section>
+
+  <section id="help" class="screen hidden">
+    <div class="menu-card">
+      <h2>How to play</h2>
+      <div class="help-grid">
+        <div><b>Move</b><span>W A S D</span></div>
+        <div><b>Jump / fly</b><span>Space · F toggles flying</span></div>
+        <div><b>Sprint</b><span>Shift</span></div>
+        <div><b>Look</b><span>Mouse, pointer lock</span></div>
+        <div><b>Break</b><span>Left mouse button</span></div>
+        <div><b>Place</b><span>Right mouse button</span></div>
+        <div><b>Blocks</b><span>1–9 or mouse wheel</span></div>
+        <div><b>Pause</b><span>Esc</span></div>
+        <div><b>Fly up/down</b><span>Space / Shift while flying</span></div>
+        <div><b>Touch</b><span>Joystick + drag to look + buttons</span></div>
+      </div>
+      <p class="lead">Breaking blocks opens the world; every change is saved to localStorage. The seed rebuilds the terrain from scratch.</p>
+      <button id="help-close" class="btn big" type="button">Got it</button>
+    </div>
+  </section>
+
+  <section id="inventory" class="screen hidden">
+    <div class="menu-card inventory-card">
+      <div class="inv-head">
+        <h2>Blocks</h2>
+        <button id="inventory-close" class="btn small" type="button" aria-label="Close inventory">×</button>
+      </div>
+      <p class="lead">Pick a block for hotbar slot <b id="inv-slot">1</b>. Press <kbd>E</kbd> to toggle.</p>
+      <div id="inventory-grid" class="inventory-grid"></div>
+    </div>
+  </section>
+
+  <div id="touch" class="hidden">
+    <button id="touch-pause" class="touch-btn" type="button" aria-label="Pause">☰</button>
+    <div id="joystick"><div id="stick"></div></div>
+    <div id="touch-actions">
+      <button id="jump-btn" class="touch-btn" type="button" aria-label="Jump">▲</button>
+      <button id="break-btn" class="touch-btn danger" type="button" aria-label="Break block">⛏</button>
+      <button id="place-btn" class="touch-btn" type="button" aria-label="Place block">▣</button>
+      <button id="inv-btn" class="touch-btn" type="button" aria-label="Blocks">▦</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

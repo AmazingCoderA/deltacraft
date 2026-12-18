@@ -1,0 +1,23 @@
+{
+  "name": "deltacraft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Minecraft-like voxel sandbox in the browser, packaged for Delta Chat mini apps.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:mini": "vite build --config vite.config.mini.js",
+    "build:all": "npm run build && npm run build:mini",
+    "preview": "vite preview --host 127.0.0.1",
+    "xdc": "node scripts/build-xdc.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

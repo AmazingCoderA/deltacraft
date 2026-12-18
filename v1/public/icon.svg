@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DeltaCraft">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8fe36e"/>
+      <stop offset=".55" stop-color="#67a94a"/>
+      <stop offset="1" stop-color="#3f7a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="13" fill="#0b141a"/>
+  <rect x="8" y="8" width="48" height="48" rx="4" fill="url(#g)"/>
+  <rect x="8" y="8" width="48" height="15" fill="#74c05a"/>
+  <rect x="8" y="23" width="48" height="33" fill="#8a6038"/>
+  <path d="M8 27h48M8 39h48M8 51h48M20 23v33M36 23v33" stroke="#5b3d23" stroke-width="2" opacity=".75"/>
+  <path d="M12 12h8v6h-8zM28 10h10v5H28zM44 14h8v8h-8z" fill="#a4e77d" opacity=".6"/>
+</svg>

@@ -1,0 +1,8 @@
+name = "DeltaCraft Mini"
+summary = "A tiny blocky sandbox for Delta Chat"
+description = """A Minecraft-like voxel sandbox that fits in a chat.
+
+Explore a 64×64 world with forests, caves and ruins, break and place blocks, and jump around with touch or keyboard controls. Everything runs offline inside the mini app."""
+author = "AmazingCoderA"
+license = "MIT"
+source_code_url = "https://github.com/AmazingCoderA/deltacraft"
