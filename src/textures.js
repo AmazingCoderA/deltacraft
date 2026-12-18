@@ -59,6 +59,12 @@ export const TILES = {
   diamond_ore: 51,
   flower_blue: 52,
   snow_side: 53,
+  anchor_side: 54,
+  anchor_top: 55,
+  anchor_side_charged: 56,
+  anchor_top_charged: 57,
+  end_crystal: 58,
+  totem: 59,
 };
 
 const PALETTES = {
@@ -686,6 +692,69 @@ function drawFlowerColored(ctx, ox, oy, petal, center, seed) {
   for (let i = 0; i < 5; i++) put(ctx, ox + 6 + ((rnd() * 4) | 0), oy + 4 + ((rnd() * 4) | 0), '#ffffff', 0.35);
 }
 
+function drawAnchorSide(ctx, ox, oy, charged) {
+  noiseFill(ctx, ox, oy, ['#1e1430', '#261a3c', '#170f26', '#2e2048'], charged ? 461 : 451);
+  ctx.fillStyle = charged ? '#ff5ce1' : '#b08a4a';
+  ctx.fillRect(ox, oy + 3, 16, 2);
+  ctx.fillRect(ox, oy + 11, 16, 2);
+  ctx.fillStyle = charged ? '#ffd1fa' : '#d9b36a';
+  for (let x = 1; x < 16; x += 4) ctx.fillRect(ox + x, oy + 3, 2, 1);
+  ctx.fillStyle = charged ? '#ff8df0' : '#7a5b3a';
+  ctx.fillRect(ox + 7, oy + 6, 2, 4);
+  if (charged) {
+    ctx.fillStyle = 'rgba(255, 110, 235, 0.35)';
+    ctx.fillRect(ox, oy, 16, 16);
+  }
+}
+
+function drawAnchorTop(ctx, ox, oy, charged) {
+  noiseFill(ctx, ox, oy, ['#1e1430', '#261a3c', '#170f26', '#2e2048'], charged ? 471 : 452);
+  ctx.strokeStyle = charged ? '#ff5ce1' : '#8d6c3d';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(ox + 1.5, oy + 1.5, 13, 13);
+  ctx.fillStyle = charged ? '#ffd1fa' : '#4b3a63';
+  ctx.fillRect(ox + 6, oy + 6, 4, 4);
+  if (charged) {
+    ctx.fillStyle = '#fff0c2';
+    ctx.fillRect(ox + 7, oy + 7, 2, 2);
+    ctx.fillStyle = 'rgba(255, 110, 235, 0.4)';
+    ctx.fillRect(ox, oy, 16, 16);
+  }
+}
+
+function drawEndCrystal(ctx, ox, oy) {
+  ctx.clearRect(ox, oy, 16, 16);
+  ctx.fillStyle = 'rgba(190, 240, 255, 0.22)';
+  ctx.fillRect(ox + 2, oy + 2, 12, 12);
+  ctx.strokeStyle = 'rgba(220, 250, 255, 0.85)';
+  ctx.strokeRect(ox + 2.5, oy + 2.5, 11, 11);
+  ctx.fillStyle = '#ff5cdd';
+  ctx.fillRect(ox + 5, oy + 5, 6, 6);
+  ctx.fillStyle = '#ffb8f5';
+  ctx.fillRect(ox + 6, oy + 6, 2, 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(ox + 3, oy + 3, 1, 1);
+  ctx.fillRect(ox + 12, oy + 11, 1, 1);
+}
+
+function drawTotem(ctx, ox, oy) {
+  ctx.clearRect(ox, oy, 16, 16);
+  ctx.fillStyle = '#e8b93c';
+  ctx.fillRect(ox + 5, oy + 2, 6, 4);
+  ctx.fillRect(ox + 4, oy + 6, 8, 5);
+  ctx.fillRect(ox + 5, oy + 11, 2, 3);
+  ctx.fillRect(ox + 9, oy + 11, 2, 3);
+  ctx.fillStyle = '#fff0a0';
+  ctx.fillRect(ox + 6, oy + 3, 1, 1);
+  ctx.fillRect(ox + 9, oy + 3, 1, 1);
+  ctx.fillStyle = '#4b7a2a';
+  ctx.fillRect(ox + 7, oy + 7, 2, 2);
+  ctx.fillStyle = '#b38321';
+  ctx.fillRect(ox + 4, oy + 6, 1, 5);
+  ctx.fillRect(ox + 11, oy + 6, 1, 5);
+  ctx.fillRect(ox + 6, oy + 13, 1, 1);
+}
+
 const DRAWERS = [
   drawGrassTop,
   drawGrassSide,
@@ -741,6 +810,12 @@ const DRAWERS = [
   (ctx, ox, oy) => drawOre(ctx, ox, oy, '#3fc7d4', '#a8f2f7', 431),
   (ctx, ox, oy) => drawFlowerColored(ctx, ox, oy, '#4f8fe8', '#f7e36b', 441),
   drawSnowSide,
+  (ctx, ox, oy) => drawAnchorSide(ctx, ox, oy, false),
+  (ctx, ox, oy) => drawAnchorTop(ctx, ox, oy, false),
+  (ctx, ox, oy) => drawAnchorSide(ctx, ox, oy, true),
+  (ctx, ox, oy) => drawAnchorTop(ctx, ox, oy, true),
+  drawEndCrystal,
+  drawTotem,
 ];
 
 export function makeAtlas() {

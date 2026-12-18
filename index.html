@@ -13,6 +13,8 @@
   <div id="game"></div>
 
   <div id="water-tint"></div>
+  <div id="flash"></div>
+  <div id="hurt-tint"></div>
 
   <div id="hud" class="hidden">
     <div id="topbar">
@@ -23,6 +25,7 @@
       <div id="coords">0 0 0</div>
       <div id="fps">60 fps</div>
       <div id="seed-hud"></div>
+      <div id="mp-hud" class="hidden"></div>
     </div>
 
     <div id="crosshair" aria-hidden="true"></div>
@@ -61,6 +64,22 @@
         <button id="new-btn" class="btn" type="button">New world</button>
         <button id="sound-btn" class="btn" type="button">Sound: on</button>
         <button id="help-btn" class="btn" type="button">Controls</button>
+      </div>
+
+      <div class="mp-panel" id="mp-panel">
+        <h3>Multiplayer · CPvP</h3>
+        <div class="mp-grid">
+          <input id="mp-url" type="text" value="ws://127.0.0.1:8787" aria-label="WebSocket server URL" spellcheck="false" />
+          <input id="mp-room" type="text" value="cpvp" maxlength="24" aria-label="Room code" spellcheck="false" />
+          <input id="mp-name" type="text" value="Player" maxlength="16" aria-label="Nickname" spellcheck="false" />
+        </div>
+        <div class="mp-actions">
+          <button id="mp-connect" class="btn" type="button">Connect</button>
+          <button id="mp-local" class="btn" type="button">Local tabs</button>
+          <button id="mp-disconnect" class="btn hidden" type="button">Disconnect</button>
+          <span id="mp-status">offline</span>
+        </div>
+        <p class="mp-note">Server URL · room · nick. Both players get the same seed and edits. Run <code>npm run server</code> for LAN/online, or use <b>Local tabs</b> to spar in two tabs without a server. Mini app is single-player.</p>
       </div>
 
       <p class="menu-foot">Mouse + keyboard required for the full experience. Touch controls appear on phones.</p>

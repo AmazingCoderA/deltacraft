@@ -49,10 +49,14 @@ export const B = {
   GOLD_ORE: 37,
   DIAMOND_ORE: 38,
   SNOW_GRASS: 39,
+  RESPAWN_ANCHOR: 40,
+  RESPAWN_ANCHOR_CHARGED: 41,
   TALLGRASS: 90,
   FLOWER_RED: 91,
   FLOWER_YELLOW: 92,
   FLOWER_BLUE: 93,
+  END_CRYSTAL: 100,
+  TOTEM: 101,
 };
 
 const T = TILES;
@@ -95,6 +99,8 @@ export const BLOCKS = {
   [B.GOLD_ORE]: { name: 'Gold Ore', tiles: [T.gold_ore, T.gold_ore, T.gold_ore], opaque: true, solid: true },
   [B.DIAMOND_ORE]: { name: 'Diamond Ore', tiles: [T.diamond_ore, T.diamond_ore, T.diamond_ore], opaque: true, solid: true },
   [B.OBSIDIAN]: { name: 'Obsidian', tiles: [T.obsidian, T.obsidian, T.obsidian], opaque: true, solid: true },
+  [B.RESPAWN_ANCHOR]: { name: 'Respawn Anchor', tiles: [T.anchor_top, T.anchor_side, T.obsidian], opaque: true, solid: true },
+  [B.RESPAWN_ANCHOR_CHARGED]: { name: 'Charged Respawn Anchor', tiles: [T.anchor_top_charged, T.anchor_side_charged, T.obsidian], opaque: true, solid: true },
   [B.WATER]: { name: 'Water', tiles: [T.water, T.water, T.water], opaque: false, transparent: true, solid: false, liquid: true, water: true },
   [B.BEDROCK]: { name: 'Bedrock', tiles: [T.bedrock, T.bedrock, T.bedrock], opaque: true, solid: true },
   [B.TALLGRASS]: { name: 'Tall Grass', tiles: [T.tallgrass, T.tallgrass, T.tallgrass], plant: true, solid: false },
@@ -103,15 +109,29 @@ export const BLOCKS = {
   [B.FLOWER_BLUE]: { name: 'Cornflower', tiles: [T.flower_blue, T.flower_blue, T.flower_blue], plant: true, solid: false },
 };
 
+export const ITEMS = {
+  [B.END_CRYSTAL]: { name: 'End Crystal', tile: T.end_crystal },
+  [B.TOTEM]: { name: 'Totem of Undying', tile: T.totem },
+};
+
+export function defOf(id) {
+  return BLOCKS[id] || ITEMS[id] || null;
+}
+
+export function tileOf(id) {
+  if (BLOCKS[id]) return BLOCKS[id].tiles[0];
+  return ITEMS[id]?.tile ?? T.stone;
+}
+
 export const HOTBAR_DEFAULT = [
-  B.GRASS,
-  B.DIRT,
+  B.OBSIDIAN,
+  B.END_CRYSTAL,
+  B.RESPAWN_ANCHOR,
+  B.GLOWSTONE,
+  B.TNT,
+  B.TOTEM,
   B.STONE,
-  B.COBBLE,
-  B.SAND,
-  B.LOG,
   B.PLANKS,
-  B.GLASS,
   B.BRICK,
 ];
 
@@ -122,7 +142,10 @@ export const PLACEABLE = [
   B.GLASS, B.BRICK, B.TERRACOTTA, B.BOOKSHELF, B.CRAFTING_TABLE, B.FURNACE, B.TNT,
   B.GLOWSTONE, B.PUMPKIN, B.MELON, B.CACTUS,
   B.COAL, B.IRON_ORE, B.GOLD_ORE, B.DIAMOND_ORE, B.OBSIDIAN,
+  B.RESPAWN_ANCHOR,
 ];
+
+export const INVENTORY_ITEMS = [...PLACEABLE, B.END_CRYSTAL, B.TOTEM];
 
 const FACES = [
   { n: [1, 0, 0], u: [0, 0, -1], v: [0, 1, 0], verts: [[1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1]], uv: [[0, 0], [1, 0], [1, 1], [0, 1]], shade: 0.82, kind: 'side' },
@@ -603,6 +626,24 @@ export class World {
 
   exportEdits() {
     return Object.fromEntries(this.edits);
+  }
+
+  /** Gravity for sand and gravel: returns a list of [x, y, z, type] edits. */
+  settleColumn(x, z, fromY = 1) {
+    const changes = [];
+    const falls = new Set([B.SAND, B.GRAVEL]);
+    const passable = (b) => b === B.AIR || b === B.WATER || !!BLOCKS[b]?.plant;
+    for (let y = Math.max(1, fromY); y < HEIGHT; y++) {
+      const b = this.getBlock(x, y, z);
+      if (!falls.has(b)) continue;
+      let ny = y;
+      while (ny > 1 && passable(this.getBlock(x, ny - 1, z))) ny--;
+      if (ny === y) continue;
+      this.setBlock(x, y, z, B.AIR);
+      this.setBlock(x, ny, z, b);
+      changes.push([x, y, z, B.AIR], [x, ny, z, b]);
+    }
+    return changes;
   }
 
   spawnPoint() {
